@@ -7,12 +7,10 @@ public class Team {
     private int goalsScored;
     private int goalsAllowed;
 
-    // Integer fields start at zero automatically.
     public Team(String name) {
         this.name = name;
     }
 
-    // Getters let other classes read the private fields.
     public String getName() {
         return name;
     }
@@ -55,7 +53,7 @@ public class Team {
         }
     }
 
-    // Provide a readable summary for the season results.
+    // Summary
     @Override
     public String toString() {
         return name
