@@ -1,11 +1,9 @@
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Scanner;
 
 public class Scheduler {
     private final Team[] teams;
-    private final ArrayList<Game> seasonGames = new ArrayList<>();
     private int freezingWeeks;
 
     public Scheduler() {
@@ -56,9 +54,7 @@ public class Scheduler {
         Collections.shuffle(Arrays.asList(matchups));
 
         for (int i = 0; i < matchups.length; i += 2) {
-            Game game = new Game(matchups[i], matchups[i + 1], temperature);
-            seasonGames.add(game);
-            System.out.println(game);
+            new Game(matchups[i], matchups[i + 1], temperature);
         }
     }
 
@@ -68,15 +64,15 @@ public class Scheduler {
             System.out.println("\n" + team);
         }
 
-        if (seasonGames.isEmpty()) {
+        if (Game.getGames().isEmpty()) {
             System.out.println("\nNo games were played. No temperature statistics available.");
             return;
         }
 
-        double hottest = seasonGames.get(0).getTemperature();
+        double hottest = Game.getGames().get(0).getTemperature();
         double average = 0;
         int gameCount = 0;
-        for (Game game : seasonGames) {
+        for (Game game : Game.getGames()) {
             System.out.println("\n" + game);
             hottest = Math.max(hottest, game.getTemperature());
             // Only temperatures from games played count toward the average.

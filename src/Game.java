@@ -28,8 +28,8 @@ public final class Game {
         this.homeTeamName = homeTeam.getName();
         this.temperature = temperature;
 
-        // Fahrenheit: 50 F allows up to 5 goals; 90 F allows up to 9.
-        int maxGoals = Math.max(1, (int) temperature / 10);
+        // Hotter days allow more goals, up to 10 per team.
+        int maxGoals = Math.max(1, Math.min(10, (int) (temperature / 10)));
         this.awayScore = random.nextInt(maxGoals + 1);
         this.homeScore = random.nextInt(maxGoals + 1);
 
