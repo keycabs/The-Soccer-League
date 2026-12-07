@@ -1,7 +1,8 @@
 import java.util.ArrayList;
 import java.util.Random;
 
-public class Game {
+// A completed game cannot be extended into a subclass.
+public final class Game {
     // Shared by all games so IDs and season history stay together.
     private static int nextId = 1;
     private static final ArrayList<Game> games = new ArrayList<>();
